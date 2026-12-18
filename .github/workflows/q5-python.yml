@@ -1,5 +1,15 @@
 name: Python
 
+on:
+  push:
+    branches:
+      - 'feature/**'
+    paths:
+      - 'python/src/**'
+      - 'python/Dockerfile'
+      - 'python/requirements.txt'
+      - 'python/requirements-dev.txt'
+      - 'python/pytest.ini'
 
 jobs:
   build:
@@ -15,7 +25,10 @@ jobs:
           python-version: "3.13"
 
       - name: Install
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
       - name: Check
         run: python -m py_compile src/main.py
+
+      - name: Unit Tests
+        run: pytest
