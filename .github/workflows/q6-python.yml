@@ -1,5 +1,7 @@
 name: Python
 
+on:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,3 +23,12 @@ jobs:
 
       - name: Check
         run: python -m py_compile src/main.py
+
+      - name: Unit Tests
+        run: pytest
+
+      - name: Construir imagem Docker
+        run: docker build -t app-python .
+
+      - name: Levantar container Docker
+        run: docker run -d --name app-python -p 8000:8000 app-python
